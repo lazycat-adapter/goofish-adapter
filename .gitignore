@@ -1,0 +1,5 @@
+.lazycat-action/
+dist/
+*.lpk
+__pycache__/
+content/upstream/

@@ -1,0 +1,37 @@
+version: 2
+source:
+    kind: git
+    version: 2.5.0
+    ref: refs/tags/2.5
+    revision: 097c91107a793ef26c14d66621f6748ba7a8ba73
+    tag: "2.5"
+fingerprint: sha256:e03241855353f87b2dd5172d96d8277a828498d63b4618de809ee5a95d7d80bf
+status: packaged
+images:
+    - id: monitor
+      source_ref: ghcr.io/usagi-org/ai-goofish-base:49fe2b318dc43bb1aea2ad4084b6a8d574781aee@sha256:dc7655352b5f535294fd7f55ee9d6903201ca76f2552bc7d4deec912074d90b6
+      source_digest: sha256:dc7655352b5f535294fd7f55ee9d6903201ca76f2552bc7d4deec912074d90b6
+      runtime_ref: registry.lazycat.cloud/peter/usagi-org/ai-goofish-base:6e69e6716c1a3a25
+application:
+    package: cloud.lazycat.app.ai-goofish-monitor
+    version: 2.5.2
+    lpk_sha256: 62797b8924d5ae35eda46070058afd4d06078dbb14abbd01fa55d8caddf797f7
+    changelog: |-
+        Upstream 2.5.0
+        ## What's Changed
+        * fix(ai-response-parser): 支持智谱 OpenAI 兼容网关的 reasoning_content 回退 by @QuasarNe in https://github.com/Usagi-org/ai-goofish-monitor/pull/450
+        * feat(results): add blacklist rules for result filtering by @dingyufei615 in https://github.com/Usagi-org/ai-goofish-monitor/pull/484
+        * feat(results): support regex blacklist aliases by @dingyufei615 in https://github.com/Usagi-org/ai-goofish-monitor/pull/486
+        * fix: path traversal vulnerability in /api/prompts/{filename} (Windows) by @AAtomical in https://github.com/Usagi-org/ai-goofish-monitor/pull/489
+        * fix: restore search, region filter, and AI client startup by @dingyufei615 in https://github.com/Usagi-org/ai-goofish-monitor/pull/510
+        * fix: disable Chromium crashpad in scraper launches by @dingyufei615 in https://github.com/Usagi-org/ai-goofish-monitor/pull/511
+        * fix: keep Docker image push working when Actions cache reserve fails by @dingyufei615 in https://github.com/Usagi-org/ai-goofish-monitor/pull/512
+        * feat: add PushPlus notification support and update settings by @Marchen-orz in https://github.com/Usagi-org/ai-goofish-monitor/pull/501
+
+        ## New Contributors
+        * @QuasarNe made their first contribution in https://github.com/Usagi-org/ai-goofish-monitor/pull/450
+        * @AAtomical made their first contribution in https://github.com/Usagi-org/ai-goofish-monitor/pull/489
+        * @Marchen-orz made their first contribution in https://github.com/Usagi-org/ai-goofish-monitor/pull/501
+
+        **Full Changelog**: https://github.com/Usagi-org/ai-goofish-monitor/compare/2.4...2.5
+packaged_at: 2026-12-02T09:03:09.881941977Z

@@ -1,0 +1,24 @@
+package: cloud.lazycat.app.ai-goofish-monitor
+version: 2.5.2
+name: 闲鱼智能监控
+description: 基于 Playwright 和 AI 的闲鱼多任务监控、筛选及通知系统
+author: Usagi-org
+license: MIT
+homepage: https://github.com/Usagi-org/ai-goofish-monitor
+min_os_version: 1.5.0
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan
+locales:
+  en-US:
+    name: AI Goofish Monitor
+    description: AI-powered Goofish monitoring, filtering and notifications
+    usage: |
+      On a new installation sign in as admin with the randomly generated WEB_PASSWORD in /lzcapp/var/.env (accessible to the microserver administrator). Upgrades retain the existing login. All authorized users share the tasks, accounts and settings.
+  zh-CN:
+    name: 闲鱼智能监控
+    description: 基于 Playwright 和 AI 的闲鱼多任务监控、筛选及通知系统
+    usage: |
+      首次安装使用 admin 登录，微服管理员可在应用容器的 /lzcapp/var/.env 中查看随机生成的 WEB_PASSWORD。升级保留原账号、密码和任务。所有获准访问的用户共用数据，仅向可信用户开放。

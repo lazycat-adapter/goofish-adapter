@@ -1,0 +1,44 @@
+version: 2
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/cloud.lazycat.app.ai-goofish-monitor.lpk
+  target_arch: amd64
+source:
+  kind: git
+  url: https://github.com/Usagi-org/ai-goofish-monitor.git
+  select:
+    strategy: semver-tag
+    channel: stable
+    tag_regex: '^v?[0-9]+\.[0-9]+(\.[0-9]+)?$'
+    version_regex: '^v?(?P<version>(?P<major>[0-9]+)\.(?P<minor>[0-9]+)(\.(?P<patch>[0-9]+))?)$'
+    # 2.5 becomes 2.5.0. The executor canonicalizes leading zeros for patch tags.
+    version_template: '{major}.{minor}.0{patch}'
+changelog:
+  mode: github-release
+  git_url: https://github.com/Usagi-org/ai-goofish-monitor.git
+state:
+  file: .lazycat-action.lock.yml
+update:
+  strategy: publish
+  allow_downgrade: false
+build:
+  run_buildscript: true
+  prepare:
+    mode: command
+    command: python3 -B scripts/prepare.py
+    output_image: ghcr.io/usagi-org/ai-goofish-base:49fe2b318dc43bb1aea2ad4084b6a8d574781aee@sha256:dc7655352b5f535294fd7f55ee9d6903201ca76f2552bc7d4deec912074d90b6
+images:
+  - id: monitor
+    target: service
+    service: monitor
+    source: ghcr.io/usagi-org/ai-goofish-base
+    delivery:
+      mode: lazycat
+stores:
+  official:
+    enabled: true
+    create_if_missing: false
+    skip_if_version_exists: true
+    continue_if_newer_version: true

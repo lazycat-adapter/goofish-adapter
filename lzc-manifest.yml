@@ -1,0 +1,70 @@
+usage: |
+  首次安装请使用 admin 登录，微服管理员可在应用容器的 /lzcapp/var/.env 中查看随机生成的 WEB_PASSWORD。升级沿用原账号密码。
+  在系统设置中配置 OpenAI 兼容接口及支持图片的模型，在闲鱼账号管理中导入登录态 JSON 后创建任务。
+  所有获得访问权限的微服用户共用任务、账号和设置，请仅授权可信用户。
+application:
+  subdomain: ai-goofish-monitor
+  background_task: true
+  routes:
+    - /=http://monitor:8000
+  injects:
+    - id: goofish-auth-request
+      'on': request
+      auth_required: true
+      when: [/auth/status]
+      do:
+        - src: file:///lzcapp/pkg/content/auth-request.js
+    - id: goofish-auth-response
+      'on': response
+      auth_required: true
+      when: [/auth/status]
+      do:
+        - src: file:///lzcapp/pkg/content/auth-response.js
+    - id: goofish-auth-login
+      'on': browser
+      auth_required: true
+      when: ['/*']
+      unless: ['/api/*', '/auth/*', '/ws/*', '/assets/*', '/static/*', '/_lzc/*', '/__lazycat_file_bridge/*']
+      do:
+        - src: file:///lzcapp/pkg/content/auth-login.js
+    - id: lazycat-file-bridge
+      'on': request
+      auth_required: true
+      when: ['/__lazycat_file_bridge/*']
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
+          params:
+            appDomain: '{{ .S.AppDomain }}'
+            boxDomain: '{{ .S.BoxDomain }}'
+    - id: open-save-chooser
+      'on': browser
+      auth_required: true
+      when: ['/*']
+      unless: ['/api/*', '/auth/*', '/ws/*', '/assets/*', '/static/*', '/_lzc/*', '/__lazycat_file_bridge/*']
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            locale: auto
+            diskRoot: /_lzc/files/home
+            fileBridgeRoot: /__lazycat_file_bridge
+            hooks:
+              fileSystemAccess: true
+              fileInput: true
+              downloadAnchor: true
+services:
+  monitor:
+    # upstream: ghcr.io/usagi-org/ai-goofish-base:49fe2b318dc43bb1aea2ad4084b6a8d574781aee@sha256:dc7655352b5f535294fd7f55ee9d6903201ca76f2552bc7d4deec912074d90b6
+    image: registry.lazycat.cloud/peter/usagi-org/ai-goofish-base:6e69e6716c1a3a25
+    environment:
+      SERVER_PORT: '8000'
+      APP_DATABASE_FILE: /app/data/app.sqlite3
+      RUN_HEADLESS: 'true'
+      TZ: Asia/Shanghai
+    shm_size: 1gb
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+    command: sh /lzcapp/pkg/content/runtime/start.sh
