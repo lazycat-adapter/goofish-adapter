@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.ai-goofish-monitor
-version: 2.5.2
+version: 2.5.3
 name: 闲鱼智能监控
 description: 基于 Playwright 和 AI 的闲鱼多任务监控、筛选及通知系统
 author: Usagi-org

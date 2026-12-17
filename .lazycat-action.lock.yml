@@ -14,8 +14,8 @@ images:
       runtime_ref: registry.lazycat.cloud/peter/usagi-org/ai-goofish-base:6e69e6716c1a3a25
 application:
     package: cloud.lazycat.app.ai-goofish-monitor
-    version: 2.5.2
-    lpk_sha256: 62797b8924d5ae35eda46070058afd4d06078dbb14abbd01fa55d8caddf797f7
+    version: 2.5.3
+    lpk_sha256: 86610558ede6f41ced9b3578d62d33d2e4a8a2a61c76ea754aadd44e2653bec2
     changelog: |-
         Upstream 2.5.0
         ## What's Changed
@@ -34,4 +34,4 @@ application:
         * @Marchen-orz made their first contribution in https://github.com/Usagi-org/ai-goofish-monitor/pull/501
 
         **Full Changelog**: https://github.com/Usagi-org/ai-goofish-monitor/compare/2.4...2.5
-packaged_at: 2026-12-02T09:03:09.881941977Z
+packaged_at: 2026-12-17T04:09:13.252995755Z
