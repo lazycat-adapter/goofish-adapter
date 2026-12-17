@@ -6,7 +6,7 @@ source:
     revision: 097c91107a793ef26c14d66621f6748ba7a8ba73
     tag: "2.5"
 fingerprint: sha256:e03241855353f87b2dd5172d96d8277a828498d63b4618de809ee5a95d7d80bf
-status: packaged
+status: submitted
 images:
     - id: monitor
       source_ref: ghcr.io/usagi-org/ai-goofish-base:49fe2b318dc43bb1aea2ad4084b6a8d574781aee@sha256:dc7655352b5f535294fd7f55ee9d6903201ca76f2552bc7d4deec912074d90b6
@@ -35,3 +35,18 @@ application:
 
         **Full Changelog**: https://github.com/Usagi-org/ai-goofish-monitor/compare/2.4...2.5
 packaged_at: 2026-12-17T04:09:13.252995755Z
+reviews:
+    - id: 25581
+      source:
+        kind: git
+        version: 2.5.0
+        ref: refs/tags/2.5
+        revision: 097c91107a793ef26c14d66621f6748ba7a8ba73
+        tag: "2.5"
+      fingerprint: sha256:e03241855353f87b2dd5172d96d8277a828498d63b4618de809ee5a95d7d80bf
+      application_version: 2.5.3
+      lpk_sha256: 86610558ede6f41ced9b3578d62d33d2e4a8a2a61c76ea754aadd44e2653bec2
+      status: waiting
+      created_at: 2026-12-17T04:09:33.65Z
+      submitted_at: 2026-12-17T04:09:33.776864633Z
+      checked_at: 2026-12-17T04:09:33.776865361Z
